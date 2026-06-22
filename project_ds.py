@@ -82,11 +82,8 @@ in_most_viewed = pd.merge(most_tagged, most_viewed_tags, how="right", left_index
 
 
 # ------ Analyse all questions dataset -------
-print("------------READ IN ALL QUESTIONS DATASET------------")
+print("------------READ IN AND PREVIEW ALL QUESTIONS DATASET------------")
 all_questions = pd.read_csv("all_questions.csv")
-
-
-print("------------PREVIEW ALL QUESTIONS DATASET------------")
 print(all_questions.head())
 
 print("------------CLEAN ALL QUESTIONS DATASET------------")
@@ -110,7 +107,9 @@ print(f"There are {len(question_tag_count)} unique tags") # 559 unique tags
 question_tag_count = question_tag_count.sort_values(ascending=False)
 print(question_tag_count.head())
 
-print("------------DEFINE DEEP LEARNING TAGS------------")
+print("------------QUESTION: What percentage of tags are deep learning related?------------")
+
+print("DEFINE DEEP LEARNING TAGS")
 
 def deep_learning(tag):
     """
