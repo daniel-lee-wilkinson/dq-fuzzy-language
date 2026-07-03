@@ -2,6 +2,7 @@
 import pandas as pd
 import re
 import matplotlib.pyplot as plt
+from pandas import DataFrame
 
 RATIO_TO_PCT = 100
 
@@ -50,9 +51,9 @@ print("------------READ IN AND EXPLORE DATA------------")
 
 
 # Helper function
-def read_and_explore_csv(csv_path, parse_dates):
+def read_and_explore_csv(csv_path: object, parse_dates: object) -> DataFrame:
     """
-
+    :rtype: DataFrame
     :param csv_path:
     """
     df = pd.read_csv(csv_path, parse_dates=parse_dates)
@@ -93,8 +94,8 @@ def clean_tags(tag_list):
     return [re.sub(r'^<|>$', '', tag) for tag in tag_list]
 
 popular_posts["Tags"]=popular_posts["Tags"].str.split("><")
-
 popular_posts["Tags"]=popular_posts["Tags"].apply(clean_tags)
+
 print(f"The cleaned up popular_posts has the following header: \n {popular_posts.head()}")
 
 # Count the number of times each tag is used
@@ -109,9 +110,6 @@ for tags in popular_posts['Tags']:
             tag_count_dict[tag] = 1
 
 
-
-
-			
 # convert the tag count dictionary to a dataframe
 
 tags_count_df = pd.DataFrame.from_dict(tag_count_dict, orient="index", columns=["Count"])
@@ -120,10 +118,9 @@ tags_count_df.rename(columns={0: "Count"}, inplace=True)
 print(tags_count_df.head())
 # create object of most tagged
 most_tagged = tags_count_df.sort_values("Count", ascending=False).head(20)
-
+# barplot
 most_tagged.head(20).plot(kind="barh", figsize=(16,8), title="Most Tagged")
 
-print(popular_posts.columns)
 
 # initiate a dictionary for the number of views each tag has
 

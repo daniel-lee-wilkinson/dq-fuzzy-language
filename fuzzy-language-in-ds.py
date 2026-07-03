@@ -39,6 +39,7 @@ best_churn=best_churn.drop(columns=["trans_date"])
 
 ## the number of transactions is << amount spent, so normalise the values first.
 
+
 best_churn["scaled_tran"] = (best_churn["nr_of_transactions"] \
                              - best_churn["nr_of_transactions"].min()) \
                              / (best_churn["nr_of_transactions"].max() \
