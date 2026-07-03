@@ -16,7 +16,7 @@ Stack Exchange Data Science questions, overview at https://datascience.stackexch
 Datasets:
 
 1. "2019_questions.csv"
-2. "all_questions.csv"
+2. "all_questions.csv" (includes entries from 2018 and 2019)
 
 Method:
 
@@ -24,7 +24,7 @@ Method:
 - clean up the datasets, parse the tag lists
 - counts of each tag, of both viewed and used tags
 - compare the viewed vs used tags
-- identify share of deep learning related tags
+- identify share of deep learning related tags and artificial intelligence related tags
 
 """
 
@@ -223,6 +223,9 @@ print(f"Percentage of artificial intelligence related tags: {percent_artificial_
 Outcomes:
 
 - 22.6% of tags in the all questions dataset are deep learning-related
-- 2.97% of tags in the all questions dataset are machine-learning related
+- 2.97% of tags in the all questions dataset are artificial-intelligence related
+
+Next steps:
+- compare the share of AI-related tags post 2019 (Chatgpt and consumer use of AI chatbots took off around 2022)
 
 """
